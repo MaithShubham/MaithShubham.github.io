@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44" role="img" aria-label="Maithani mountain logo">
+  <!-- Placeholder logo: three peaks with snow caps. Swap for the real logo when supplied. -->
+  <path d="M0 42 L16 18 L24 26 L34 6 L46 22 L52 16 L64 42 Z" fill="#365194"/>
+  <path d="M34 6 L28 14 L31 16 L34 13.5 L37 16 L40 14 Z" fill="#F2F3F4"/>
+  <path d="M16 18 L13.1 22 L15 21 L17 22.6 L20 22 Z" fill="#F2F3F4"/>
+  <path d="M52 16 L48.5 19.5 L50.5 19 L52 20.5 L53.75 19.5 Z" fill="#F2F3F4"/>
+</svg>

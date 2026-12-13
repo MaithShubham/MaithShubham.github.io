@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- What shows in the browser tab and in Google results -->
+  <title>Shubham Maithani | Marketer</title>
+  <meta name="description" content="Shubham Maithani, marketer across music, banking and tech. Assistant Manager – Diaspora Markets at Sony Music India. Previously Product Marketing Manager at Kotak Mahindra Bank.">
+
+  <!-- Link preview card for WhatsApp / LinkedIn (Open Graph).
+       og:image will be added in the final pass, once your photo is in. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maithshubham.github.io/">
+  <meta property="og:title" content="Shubham Maithani | Marketer">
+  <meta property="og:description" content="I market music, money and everything in between. Sony Music India · ex-Kotak Mahindra Bank · MICA.">
+  <meta name="theme-color" content="#F2F3F4">
+
+  <!-- Favicon: the mountain mark -->
+  <link rel="icon" href="assets/logo/mountain.svg" type="image/svg+xml">
+
+  <!-- Fonts: Bebas Neue (headings), DM Sans (body), Alfa Slab One (slogan only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Skip link: lets keyboard users jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Shubham Maithani, back to top">
+      <img src="assets/logo/mountain.svg" alt="" width="40" height="28">
+      <span class="brand__word">Maithani</span>
+    </a>
+    <a class="topbar__link" href="https://www.linkedin.com/in/shubham-maithani-194960233/" target="_blank" rel="noopener">
+      LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== 1. HERO =====================
+         Job: who I am + what I do + proof + how to reach me,
+         all on one phone screen. -->
+    <section class="hero" id="top">
+      <div class="hero__inner">
+
+        <div class="hero__text">
+          <!-- "Now playing" pill: the music touch, and it states my current job -->
+          <p class="now-pill reveal">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            Now playing: Sony Music India
+          </p>
+
+          <h1 class="hero__name reveal">Shubham Maithani</h1>
+
+          <p class="hero__headline reveal">
+            I market <mark>music</mark>, <mark>money</mark> and everything in between.
+          </p>
+
+          <!-- Job titles copied exactly from the CV -->
+          <p class="hero__role reveal">
+            Assistant Manager – Diaspora Markets at <strong>Sony Music India</strong>,
+            taking Indian music to the South Asian diaspora in 5&nbsp;countries.
+            Before that: Product Marketing Manager at <strong>Kotak Mahindra Bank</strong>.
+          </p>
+
+          <!-- Quick proof: every number is from the CV -->
+          <ul class="proof reveal" aria-label="Recent results">
+            <li>afaqs! BankFin 360 Bronze, 2026</li>
+            <li>10M+ impressions for a London album launch</li>
+            <li>₹4.9 Cr revenue vs ₹2.1 Cr target</li>
+          </ul>
+
+          <div class="cta reveal">
+            <a class="btn btn--primary" href="#work">See my work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="assets/Shubham_Maithani_Nov2026.pdf" download>Download CV</a>
+            <a class="btn btn--ghost" href="mailto:maithanishubham19@gmail.com">Say hi</a>
+          </div>
+        </div>
+
+        <!-- Desktop only: tilted polaroid. PLACEHOLDER until the headshot arrives. -->
+        <figure class="polaroid polaroid--hero" aria-hidden="true">
+          <div class="polaroid__photo polaroid__photo--placeholder">
+            <img src="assets/logo/mountain.svg" alt="" width="120" height="84">
+            <span>[PHOTO NEEDED: headshot]</span>
+          </div>
+          <figcaption>Hi, that's me.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Mountain ridge: back layers are soft, the front layer is navy
+           so it flows into the next (dark) section. Decorative only. -->
+      <svg class="hero__ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#B3BDD4" fill-opacity=".55" d="M0 220 L0 120 L180 40 L300 110 L470 10 L640 120 L780 60 L930 130 L1110 20 L1280 110 L1440 50 L1440 220 Z"/>
+        <path fill="#7587B4" fill-opacity=".45" d="M0 220 L0 160 L140 100 L260 150 L420 80 L560 160 L720 100 L880 170 L1040 90 L1200 160 L1340 110 L1440 150 L1440 220 Z"/>
+        <path fill="#253354" d="M0 220 L0 190 L160 160 L300 195 L480 150 L650 200 L820 165 L1000 205 L1180 160 L1330 195 L1440 170 L1440 220 Z"/>
+      </svg>
+    </section>
+
+    <!-- Next sections (Greatest Hits, Work, Journey, Off the Clock, Contact)
+         will be added here in step 4. #work is the target of "See my work". -->
+    <div id="work" class="coming-soon">More sections coming in the next step.</div>
+
+  </main>
+
+  <!-- ===================== NOW PLAYING BAR =====================
+       Appears once the hero scrolls away, so "Say hi" is always one tap away. -->
+  <aside class="np-bar" aria-label="Quick contact" hidden>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="np-bar__text">
+      <span class="np-bar__label">Now playing</span>
+      Sony Music India
+    </p>
+    <a class="btn btn--primary btn--sm" href="mailto:maithanishubham19@gmail.com">Say hi</a>
+  </aside>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
