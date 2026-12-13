@@ -27,7 +27,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 
-  <link rel="stylesheet" href="css/style.css">
+  <!-- "?v=3" forces browsers to fetch the new file after an update.
+       Bump the number (v=4, v=5...) every time css/style.css or js/main.js changes. -->
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <!-- Tells the CSS that JavaScript is on, so scroll animations only run when they can finish -->
   <script>document.documentElement.classList.add('js');</script>
@@ -334,6 +336,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
