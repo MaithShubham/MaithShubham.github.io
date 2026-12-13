@@ -1,424 +1,490 @@
 /* =========================================================
    Shubham Maithani: portfolio styles
-   Written mobile-first: the base styles are for phones,
-   and @media (min-width: ...) blocks add the desktop layout.
+   Mobile-first: base styles are for phones; @media blocks
+   at the bottom of each part add the laptop layout.
    ========================================================= */
 
-/* ---------- 1. Design tokens (brand colours, fonts, spacing) ---------- */
+/* ---------- 1. Design tokens ---------- */
 :root {
-  /* Brand book palette */
-  --offwhite: #F2F3F4;   /* light backgrounds */
-  --mist: #B3BDD4;       /* soft blue, decorative */
-  --periwinkle: #7587B4; /* decorative / large text only */
-  --royal: #365194;      /* primary brand blue */
-  --navy: #253354;       /* dark sections */
-  --ink: #141414;        /* near-black: body text, darkest sections */
+  /* Light, warm base (no black anywhere) */
+  --bg:        #F6F4EF;  /* warm off-white: main background */
+  --bg-mist:   #E9EDF6;  /* soft blue tint: alternate sections */
+  --bg-peach:  #FBF0DD;  /* soft warm tint: sports section */
+  --surface:   #FFFFFF;  /* cards */
+  --line:      #DCE1EE;  /* borders */
 
-  /* Accent: Saffron Amber. Low contrast on light backgrounds,
-     so use it as a FILL with dark text, or as text on DARK sections. */
-  --amber: #F5A524;
-  --amber-dark: #D98B0B; /* hover state */
+  /* Text: deep navy instead of black */
+  --text:      #1E2847;
+  --text-2:    #4A5578;  /* secondary text */
 
-  --font-head: "Bebas Neue", "Oswald", "Arial Narrow", Impact, sans-serif;
+  /* Brand blues */
+  --royal:     #365194;
+  --peri:      #7587B4;
+  --peri-pop:  #93A6E6;
+  --mist:      #B3BDD4;
+
+  /* Accent. Amber is a FILL colour on light backgrounds (with navy text on top),
+     never text on light. On blue/dark it can be text. */
+  --amber:     #F5A524;
+  --amber-dk:  #E0920F;
+
+  --font-head: "Unbounded", "Arial Black", system-ui, sans-serif;
   --font-body: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-slogan: "Alfa Slab One", Rockwell, Georgia, serif;
 
-  --gutter: 20px;        /* side padding on phones */
-  --radius: 12px;
+  --gutter: 20px;
+  --radius: 18px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body {
   margin: 0;
-  background: var(--offwhite);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-
 img { max-width: 100%; display: block; }
-
 a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0; }
 
-/* Visible focus ring for keyboard users */
-:focus-visible {
-  outline: 3px solid var(--amber);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .skip-link {
-  position: absolute;
-  left: 12px;
-  top: -60px;
-  background: var(--ink);
-  color: var(--offwhite);
-  padding: 10px 14px;
-  border-radius: 8px;
-  z-index: 100;
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 8px;
 }
 .skip-link:focus { top: 12px; }
 
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+
 /* ---------- 3. Top bar ---------- */
 .topbar {
-  position: absolute;          /* sits on top of the hero, scrolls away with it */
-  inset: 0 0 auto 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: absolute; inset: 0 0 auto 0; z-index: 10;
+  display: flex; align-items: center; justify-content: flex-end;
   padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 14px;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-.brand__word {
-  font-family: var(--font-head);
-  font-size: 1.5rem;
-  letter-spacing: .12em;
-  color: var(--navy);
-  line-height: 1;
-  padding-top: 4px;            /* Bebas sits a little high; this centres it optically */
-}
-
-.topbar__link {
-  font-weight: 700;
-  font-size: .9rem;
-  color: var(--royal);
-  text-decoration: none;
-  padding: 8px 4px;            /* bigger tap area */
-}
-.topbar__link:hover { text-decoration: underline; }
+.nav { display: none; gap: 28px; }       /* hidden on phones to keep the top clean */
+.nav a { text-decoration: none; font-weight: 500; color: var(--text-2); }
+.nav a:hover { color: var(--royal); }
 
 /* ---------- 4. Buttons ---------- */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;            /* comfortable thumb target */
-  padding: 0 20px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
   border: 2px solid transparent;
   transition: transform .15s ease, background-color .15s ease, color .15s ease;
 }
+.btn:hover { transform: translateY(-2px); }
 .btn:active { transform: scale(.97); }
-
-.btn--primary {
-  background: var(--amber);
-  color: var(--ink);           /* dark text on amber = strong contrast */
-}
-.btn--primary:hover { background: var(--amber-dark); }
-
-.btn--ghost {
-  border-color: var(--royal);
-  color: var(--royal);
-  background: var(--offwhite);  /* solid, so text stays readable over the mountains */
-}
-.btn--ghost:hover { background: var(--royal); color: var(--offwhite); }
-
+.btn--primary { background: var(--amber); color: var(--text); }
+.btn--primary:hover { background: var(--amber-dk); }
+.btn--ghost { border-color: var(--royal); color: var(--royal); background: var(--bg); }
+.btn--ghost:hover { background: var(--royal); color: var(--bg); }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: .9rem; }
+.btn--lg { min-height: 56px; padding: 0 30px; font-size: 1.05rem; }
 
-/* ---------- 5. Equaliser bars (the little "music playing" animation) ---------- */
-.eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
+/* ---------- 5. Equaliser bars ---------- */
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
 .eq i {
-  width: 3px;
-  height: 100%;
-  background: var(--amber);
-  border-radius: 1px;
-  transform-origin: bottom;
-  animation: eq 1s ease-in-out infinite;
+  width: 3px; height: 100%; background: var(--amber); border-radius: 1px;
+  transform-origin: bottom; animation: eq 1s ease-in-out infinite;
 }
 .eq i:nth-child(2) { animation-delay: -.4s; }
 .eq i:nth-child(3) { animation-delay: -.7s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 
-@keyframes eq {
-  0%, 100% { transform: scaleY(.3); }
-  50%      { transform: scaleY(1); }
-}
-
-/* ---------- 6. Hero ---------- */
+/* ---------- 6. Header / brief (hero) ---------- */
 .hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 100svh;          /* fill exactly one screen on phones */
-  display: flex;
-  flex-direction: column;
-  padding: calc(72px + env(safe-area-inset-top, 0px)) var(--gutter) 70px;
-  /* Soft amber "sunrise" glow behind the mountains */
+  position: relative; overflow: hidden;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) 0 80px;
   background:
-    radial-gradient(60% 40% at 85% 100%, rgba(245,165,36,.28), transparent 70%),
-    var(--offwhite);
+    radial-gradient(55% 45% at 92% 8%, rgba(147,166,230,.35), transparent 70%),
+    radial-gradient(45% 35% at 80% 100%, rgba(245,165,36,.25), transparent 70%),
+    var(--bg);
 }
+.hero__inner { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; }
+.hero__text { max-width: 680px; }
 
-.hero__inner {
-  position: relative;
-  z-index: 2;                  /* keep text above the mountains */
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  flex: 1;
-  display: flex;
-  align-items: center;
+/* Phones: round headshot + "Now playing" pill side by side */
+.hero__top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.avatar {
+  width: 72px; height: 72px; flex-shrink: 0;
+  border-radius: 50%; object-fit: cover; object-position: center 25%;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--amber);   /* story-style amber ring */
 }
-
-.hero__text { max-width: 640px; }
 
 .now-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 14px;
-  padding: 6px 12px;
-  background: var(--navy);
-  color: var(--offwhite);
-  border-radius: 999px;
-  font-size: .8rem;
-  font-weight: 500;
-  letter-spacing: .02em;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0; padding: 6px 12px;
+  background: var(--royal); color: var(--bg);
+  border-radius: 999px; font-size: .78rem; font-weight: 500;
 }
-
 .hero__name {
-  margin: 0;
-  font-family: var(--font-head);
-  font-weight: 400;            /* Bebas only has one weight */
-  font-size: clamp(2.3rem, 10vw, 3.2rem);
-  letter-spacing: .04em;
-  line-height: 1;
+  font-weight: 800;
+  font-size: clamp(2rem, 9vw, 4.4rem);
+  letter-spacing: -.02em; line-height: 1.02;
   color: var(--royal);
 }
+.hero__tagline {
+  margin: 10px 0 12px;
+  font-family: var(--font-head); font-weight: 500;
+  font-size: clamp(1.15rem, 4.4vw, 1.9rem); line-height: 1.25;
+}
+.hero__tagline mark {                     /* amber highlighter stroke */
+  background: linear-gradient(transparent 58%, var(--amber) 58%, var(--amber) 90%, transparent 90%);
+  color: inherit; padding: 0 .05em;
+}
+.hero__role { margin: 0 0 14px; color: var(--text-2); font-size: .98rem; max-width: 36em; }
+.hero__role strong { color: var(--text); }
 
-.hero__headline {
-  margin: 6px 0 14px;
-  font-family: var(--font-head);
-  font-size: clamp(2.9rem, 12.5vw, 6rem);
-  line-height: .92;
-  color: var(--ink);
-}
+.worked { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 14px; }
+.worked__label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.worked ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.worked li { font-family: var(--font-head); font-weight: 500; font-size: .82rem; }
+.worked li + li::before { content: "·"; margin-right: 14px; color: var(--peri); }
 
-/* Amber highlighter stroke under "music" and "money" */
-.hero__headline mark {
-  background: linear-gradient(transparent 62%, var(--amber) 62%, var(--amber) 92%, transparent 92%);
-  color: inherit;
-  padding: 0 .04em;
+.chips { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 6px 12px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: .8rem; color: var(--text-2);
 }
+.chips b { color: var(--royal); font-weight: 700; }
 
-.hero__role {
-  margin: 0 0 16px;
-  font-size: .98rem;
-  color: var(--navy);
-  max-width: 34em;
-}
-.hero__role strong { color: var(--ink); }
-
-/* Proof chips */
-.proof {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.proof li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  background: #fff;
-  border: 1px solid var(--mist);
-  border-radius: 999px;
-  font-size: .82rem;
-  font-weight: 500;
-  color: var(--navy);
-}
-.proof li::before {            /* little amber dot before each chip */
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--amber);
-  flex-shrink: 0;
-}
-
-/* CTA buttons: on phones, "See my work" is full-width,
-   the other two share the row below it */
-.cta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
+.cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cta .btn--primary { grid-column: 1 / -1; }
 
-/* Mountains at the bottom of the hero */
-.hero__ridge {
-  position: absolute;
-  left: 0;
-  bottom: -1px;                /* -1px hides a hairline gap on some screens */
-  width: 100%;
-  height: 110px;
-  z-index: 1;
-}
+.ridge { position: absolute; left: 0; bottom: -1px; width: 100%; height: 90px; z-index: 1; }
 
-/* ---------- 7. Polaroid (used in hero on desktop, and later in "Off the clock") ---------- */
+/* Gentle load-in for the hero */
+.rise { opacity: 0; transform: translateY(14px); animation: rise .6s var(--ease) forwards; }
+.hero__text > :nth-child(2) { animation-delay: .06s; }
+.hero__text > :nth-child(3) { animation-delay: .12s; }
+.hero__text > :nth-child(4) { animation-delay: .18s; }
+.hero__text > :nth-child(5) { animation-delay: .24s; }
+.hero__text > :nth-child(6) { animation-delay: .30s; }
+.hero__text > :nth-child(7) { animation-delay: .36s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- 7. Polaroids ---------- */
 .polaroid {
-  margin: 0;
-  background: #fff;
-  padding: 12px 12px 0;
-  border-radius: 4px;
-  box-shadow: 0 18px 40px rgba(37,51,84,.18), 0 2px 6px rgba(37,51,84,.12);
-  transition: transform .35s ease;
+  margin: 0; background: var(--surface);
+  padding: 10px 10px 0; border-radius: 4px;
+  box-shadow: 0 16px 36px rgba(30,40,71,.16), 0 2px 6px rgba(30,40,71,.1);
+  transition: transform .35s var(--ease);
 }
 .polaroid figcaption {
-  font-family: var(--font-head);
-  font-size: 1.4rem;
-  letter-spacing: .04em;
-  color: var(--navy);
-  text-align: center;
-  padding: 12px 0 14px;
+  font-family: var(--font-head); font-weight: 500; font-size: .9rem;
+  text-align: center; padding: 10px 0 12px; color: var(--text);
 }
-.polaroid__photo {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--mist);
-}
+.polaroid__photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-mist); }
+.polaroid__photo img { width: 100%; height: 100%; object-fit: cover; }
 .polaroid__photo--placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  color: var(--navy);
-  font-size: .85rem;
-  font-weight: 700;
-  text-align: center;
-  padding: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 14px; text-align: center; font-size: .78rem; font-weight: 700; color: var(--text-2);
+}
+.polaroid--hero { display: none; }
+
+/* ---------- 8. Sections (shared) ---------- */
+.section { position: relative; padding: 72px 0; overflow: hidden; }   /* tilted cards never cause sideways scrolling */
+.section--mist  { background: var(--bg-mist); }
+.section--peach { background: var(--bg-peach); }
+.section--royal { background: var(--royal); color: var(--bg); padding-bottom: 0; }
+
+.section__head { margin-bottom: 32px; max-width: 640px; }
+.eyebrow {
+  margin: 0 0 10px; font-size: .85rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--royal);
+}
+.eyebrow--light { color: #FFD27A; }   /* lighter amber: readable on royal blue */
+
+/* Section headings: heavy weight, big, with an amber underline so they pop */
+.section h2 {
+  font-weight: 800; letter-spacing: -.01em;
+  font-size: clamp(2rem, 8.5vw, 3.6rem);
+  color: var(--text);
+}
+.section h2::after {
+  content: ""; display: block; width: 64px; height: 6px; margin-top: 14px;
+  background: var(--amber); border-radius: 99px;
+}
+.section--royal h2 { color: inherit; }
+.section__sub { margin: 10px 0 0; color: var(--text-2); }
+
+/* Scroll reveal: only hidden when JS is on, so nothing is lost without it */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 9. About: the road trip ----------
+   Phones: the road runs top to bottom, milestones stacked beside it.
+   Laptops (see the 960px block): the road runs left to right. */
+.journey { position: relative; }
+
+/* The road: a soft blue strip with a dashed white centre line */
+.journey__road {
+  position: absolute; left: 17px; top: 22px; bottom: 22px; width: 10px;
+  background: #C9D2E8; border-radius: 99px;
+}
+.journey__road::after {
+  content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(to bottom, #fff 0 8px, transparent 8px 16px);
 }
 
-.polaroid--hero { display: none; }   /* hidden on phones to keep the hero on one screen */
+/* The car: JS moves it from dot to dot (left/top), CSS animates the move */
+.journey__car {
+  position: absolute; left: 22px; top: 22px; z-index: 3;
+  width: 26px; height: 44px;
+  transform: translate(-50%, -50%) rotate(180deg);     /* facing down the road */
+  transition: left .9s ease-in-out, top .9s ease-in-out, opacity .3s ease;
+  filter: drop-shadow(0 4px 6px rgba(30,40,71,.25));
+}
+.journey__car svg { display: block; }
 
-/* ---------- 8. Now Playing bar (appears after the hero) ---------- */
+.journey__stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.stop { display: grid; grid-template-columns: 44px 1fr; align-items: center; }
+.stop__dot {
+  justify-self: center; position: relative; z-index: 2;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--surface); border: 4px solid var(--peri);
+  transition: background-color .3s ease, border-color .3s ease, transform .3s ease;
+}
+.stop__card {
+  background: var(--surface); border: 2px solid transparent; border-radius: 14px;
+  padding: 10px 14px; box-shadow: 0 6px 18px rgba(30,40,71,.06);
+  transition: border-color .3s ease, transform .3s var(--ease), box-shadow .3s ease;
+}
+.stop__card b { display: block; font-size: .95rem; line-height: 1.3; color: var(--text); }
+.stop__when { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--peri); }
+.stop__where { display: block; font-size: .85rem; color: var(--text-2); }
+.stop__now {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px;
+  background: var(--amber); color: var(--text); letter-spacing: .04em;
+}
+
+/* Highlighted milestone (where the car has stopped) */
+.stop.is-active .stop__dot { background: var(--amber); border-color: var(--amber); transform: scale(1.25); }
+.stop.is-active .stop__card {
+  border-color: var(--amber); transform: translateX(4px);
+  box-shadow: 0 12px 28px rgba(245,165,36,.25);
+}
+.stop.is-active .stop__when { color: var(--royal); }
+
+/* ---------- 10. Work: highlights ---------- */
+.highlights {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 4vw, 64px);
+  padding: 10px 6px 0;                   /* room for the fanned-out cards */
+}
+.hl {
+  all: unset; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.hl:focus-visible .hl__stack { outline: 3px solid var(--amber); outline-offset: 8px; border-radius: 18px; }
+
+/* Cover card with two cards peeking out behind it */
+.hl__stack { position: relative; width: 100%; aspect-ratio: 3 / 4; }
+.hl__stack::before, .hl__stack::after {
+  content: ""; position: absolute; inset: 0; border-radius: 16px;
+  background: var(--card-b); transition: transform .4s var(--ease);
+}
+.hl__stack::before { transform: rotate(-7deg) translate(-6%, 2%); }
+.hl__stack::after  { transform: rotate(5deg) translate(5%, 1%); background: var(--card-c); }
+.hl:hover .hl__stack::before { transform: rotate(-12deg) translate(-14%, 3%); }
+.hl:hover .hl__stack::after  { transform: rotate(10deg) translate(13%, 2%); }
+
+.hl__cover {
+  position: absolute; inset: 0; z-index: 2; border-radius: 16px; overflow: hidden;
+  background: var(--card-a); color: #F6F4EF; text-align: left;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--amber), 0 18px 34px rgba(30,40,71,.25);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(8px, 2.4vw, 20px);
+  transition: transform .4s var(--ease);
+}
+.hl:hover .hl__cover { transform: translateY(-6px); }
+.hl__count {
+  align-self: flex-start; font-size: clamp(.58rem, 2.1vw, .78rem); font-weight: 700;
+  background: rgba(246,244,239,.2); padding: 2px 8px; border-radius: 99px;
+}
+.hl__big {
+  display: block; font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(1rem, 4.6vw, 2.6rem); line-height: 1; color: var(--amber);
+}
+.hl__small { display: block; margin-top: 6px; font-size: clamp(.6rem, 2.2vw, .9rem); line-height: 1.25; }
+.hl__name { font-family: var(--font-head); font-weight: 500; font-size: clamp(.62rem, 2.5vw, 1rem); line-height: 1.25; }
+.hl__role { display: block; margin-top: 4px; font-family: var(--font-body); font-size: clamp(.62rem, 2.2vw, .85rem); color: var(--text-2); }
+
+.hl--sony   { --card-a: linear-gradient(160deg, #4862B8, #2B3A6E); --card-b: #8FA0D8; --card-c: #B9C5EA; }
+.hl--kotak  { --card-a: linear-gradient(160deg, #7A5BB0, #3F2F66); --card-b: #A994D0; --card-c: #CDBFE6; }
+.hl--intern { --card-a: linear-gradient(160deg, #2F8C8A, #1C4F52); --card-b: #7FBFBC; --card-c: #B5DDDA; }
+
+/* ---------- 11. Story viewer ---------- */
+.story {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(30,40,71,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+}
+.story[hidden] { display: none; }
+.story__frame {
+  position: relative; width: 100%; height: 100%;
+  background: var(--story-bg, var(--royal)); color: #F6F4EF;
+  display: flex; flex-direction: column;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+.story__bars { display: flex; gap: 4px; margin-bottom: 12px; }
+.story__bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(246,244,239,.3); }
+.story__bars span.on { background: #F6F4EF; }
+.story__top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; }
+.story__who { font-family: var(--font-head); font-weight: 500; font-size: .85rem; }
+.story__close {
+  all: unset; cursor: pointer; width: 44px; height: 44px;
+  display: grid; place-items: center; font-size: 1.3rem; border-radius: 50%;
+}
+.story__close:focus-visible { outline: 3px solid var(--amber); }
+.story__body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; animation: pop .35s var(--ease); }
+.story__tag {
+  align-self: flex-start; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(246,244,239,.18); padding: 4px 10px; border-radius: 99px;
+}
+.story__big { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1; color: var(--amber); }
+.story__title { font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+.story__text { margin: 0; font-size: 1rem; opacity: .92; }
+.story__hint { margin: 0; text-align: center; font-size: .75rem; opacity: .7; }
+/* Invisible tap zones like Instagram: left third = back, right two-thirds = next */
+.story__tap { all: unset; position: absolute; top: 80px; bottom: 50px; cursor: pointer; z-index: 2; }
+.story__tap--prev { left: 0; width: 33%; }
+.story__tap--next { right: 0; width: 67%; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- 12. Sports ---------- */
+.sports { display: grid; gap: 14px; }
+.sport-card {
+  background: var(--surface); border-radius: var(--radius); padding: 22px;
+  box-shadow: 0 10px 30px rgba(30,40,71,.08);
+  transition: transform .3s var(--ease);
+}
+.sport-card:hover { transform: translateY(-4px); }
+.sport-card__tag {
+  display: inline-block; margin-bottom: 12px; font-size: .72rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--royal);
+  background: var(--bg-mist); padding: 4px 10px; border-radius: 99px;
+}
+.sport-card h3 { font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
+.sport-card p { margin: 0; color: var(--text-2); }
+.sport-card b { color: var(--text); }
+
+/* Collage. Phones: two portrait photos side by side, the wide Castle X photo below.
+   Laptops: all three in one row. */
+.collage {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 18px 4%; padding: 48px 4px 16px;
+}
+.collage .polaroid { position: relative; width: 45%; }
+.collage .polaroid--wide { width: 86%; }
+.polaroid--wide .polaroid__photo { aspect-ratio: 3 / 2; }
+.collage .polaroid:nth-child(1) { transform: rotate(-5deg); }
+.collage .polaroid:nth-child(2) { transform: rotate(4deg) translateY(10px); }
+.collage .polaroid:nth-child(3) { transform: rotate(-1.5deg); }
+.collage .polaroid:hover { transform: rotate(0) scale(1.04); z-index: 2; }
+
+/* ---------- 13. Contact ---------- */
+.contact { text-align: left; }
+.contact__title { font-weight: 800; font-size: clamp(2.4rem, 11vw, 5rem); margin-bottom: 12px; }
+.contact__sub { margin: 0 0 28px; max-width: 34em; color: #DCE2F2; }
+.contact__list { list-style: none; margin: 0 0 28px; padding: 0; }
+.contact__list li { display: flex; flex-direction: column; padding: 14px 0; border-top: 1px solid rgba(246,244,239,.2); }
+.contact__list li:last-child { border-bottom: 1px solid rgba(246,244,239,.2); }
+.contact__list span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #FFD27A; }
+.contact__list a { font-size: 1.05rem; font-weight: 500; text-decoration: none; word-break: break-word; }
+.contact__list a:hover { text-decoration: underline; }
+.slogan {
+  margin: 48px 0 0; font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(1.6rem, 7vw, 3.4rem); line-height: 1.05; text-transform: uppercase; color: #FFD27A;
+}
+
+.footer {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding-top: 40px; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));   /* room for the Now Playing bar */
+  font-family: var(--font-head); font-weight: 500;
+}
+.footer__copy { margin-left: auto; font-family: var(--font-body); font-size: .8rem; color: #C9D2E8; }
+
+/* ---------- 14. Now Playing bar ---------- */
 .np-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
   padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
-  background: var(--ink);
-  color: var(--offwhite);
-  box-shadow: 0 -6px 20px rgba(0,0,0,.15);
+  background: var(--text); color: var(--bg);
+  box-shadow: 0 -6px 20px rgba(30,40,71,.2);
   animation: slide-up .3s ease;
 }
-/* display:flex above would override the HTML "hidden" attribute, so restate it */
-.np-bar[hidden] { display: none; }
-.np-bar__text {
-  margin: 0;
-  flex: 1;
-  font-weight: 700;
-  font-size: .92rem;
-  line-height: 1.2;
-}
-.np-bar__label {
-  display: block;
-  font-size: .7rem;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--mist);
-}
+.np-bar[hidden] { display: none; }       /* display:flex would otherwise override "hidden" */
+.np-bar__text { margin: 0; flex: 1; font-weight: 700; font-size: .92rem; line-height: 1.2; }
+.np-bar__label { display: block; font-size: .68rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: none; } }
 
-@keyframes slide-up {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-
-/* Temporary block so "See my work" has somewhere to land */
-.coming-soon {
-  background: var(--navy);
-  color: var(--mist);
-  text-align: center;
-  padding: 80px var(--gutter) 140px;
-}
-
-/* ---------- 9. Entrance animation for the hero ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: rise .6s ease forwards;
-}
-.reveal:nth-child(2) { animation-delay: .06s; }
-.reveal:nth-child(3) { animation-delay: .12s; }
-.reveal:nth-child(4) { animation-delay: .18s; }
-.reveal:nth-child(5) { animation-delay: .24s; }
-.reveal:nth-child(6) { animation-delay: .30s; }
-
-@keyframes rise {
-  to { opacity: 1; transform: none; }
-}
-
-/* ---------- 10. Bigger screens ---------- */
+/* ---------- 15. Bigger screens ---------- */
 @media (min-width: 600px) {
   :root { --gutter: 32px; }
   .cta { display: flex; flex-wrap: wrap; }
+  .sports { grid-template-columns: repeat(3, 1fr); }
+  .contact__list li { flex-direction: row; align-items: baseline; gap: 24px; }
+  .contact__list span { width: 90px; flex-shrink: 0; }
 }
 
 @media (min-width: 960px) {
-  .topbar { padding-left: 48px; padding-right: 48px; }
-  .hero { padding: 96px 48px 150px; }
-  .hero__inner {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 64px;
-  }
-  .hero__ridge { height: 200px; }
+  :root { --gutter: 48px; }
+  .nav { display: flex; }
+  .hero { padding-top: 100px; padding-bottom: 150px; }
+  .hero__inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; }
+  .ridge { height: 180px; }
+  .polaroid--hero { display: block; max-width: 320px; justify-self: end; transform: rotate(4deg); }
+  .polaroid--hero:hover { transform: rotate(0) scale(1.02); }
 
-  .polaroid--hero {
-    display: block;
-    max-width: 340px;
-    justify-self: end;
-    transform: rotate(4deg);
-  }
-  .polaroid--hero:hover { transform: rotate(0deg) scale(1.02); }
+  .section { padding: 110px 0; }
+  .section--royal { padding-bottom: 0; }
 
-  /* Desktop: Now Playing becomes a floating pill, bottom-right */
-  .np-bar {
-    left: auto;
-    right: 24px;
-    bottom: 24px;
-    border-radius: 999px;
-    padding: 8px 8px 8px 20px;
+  .hero { padding-top: 100px; }
+  .avatar { display: none; }                         /* laptops show the big polaroid instead */
+  .collage { flex-wrap: nowrap; gap: 0; padding-top: 64px; }
+  .collage .polaroid { width: 24%; }
+  .collage .polaroid--wide { width: 38%; margin-left: -2%; }
+  .collage .polaroid:nth-child(2) { margin-left: -2%; z-index: 1; }
+  /* Road trip goes horizontal: 6 stops in a row, road along the top */
+  .journey__road { left: 4%; right: 4%; top: 18px; bottom: auto; width: auto; height: 10px; }
+  .journey__road::after {
+    left: 6px; right: 6px; top: 4px; bottom: auto; width: auto; height: 2px;
+    background: repeating-linear-gradient(to right, #fff 0 8px, transparent 8px 16px);
   }
+  .journey__car { transform: translate(-50%, -50%) rotate(90deg); }   /* facing right */
+  .journey__stops { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .stop { grid-template-columns: 1fr; grid-template-rows: 44px auto; justify-items: stretch; }
+  .stop__dot { align-self: center; }
+  .stop__card { height: 100%; padding: 14px; }
+  .stop.is-active .stop__card { transform: translateY(-6px); }
+
+  /* Story viewer becomes a phone-sized card in the middle of the screen */
+  .story__frame { width: 420px; height: min(760px, 92vh); border-radius: 24px; box-shadow: 0 30px 80px rgba(30,40,71,.4); padding: 16px 24px 24px; }
+
+  .np-bar { left: auto; right: 24px; bottom: 24px; border-radius: 999px; padding: 8px 8px 8px 20px; }
+  .footer { padding-bottom: 40px; }
 }
 
-/* ---------- 11. Respect "reduce motion" settings ---------- */
+/* ---------- 16. Respect "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rise, .js .reveal { opacity: 1; transform: none; }
   .eq i { transform: scaleY(.7); }
 }

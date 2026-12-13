@@ -4,121 +4,335 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- What shows in the browser tab and in Google results -->
+  <!-- Browser tab + Google -->
   <title>Shubham Maithani | Marketer</title>
   <meta name="description" content="Shubham Maithani, marketer across music, banking and tech. Assistant Manager – Diaspora Markets at Sony Music India. Previously Product Marketing Manager at Kotak Mahindra Bank.">
 
-  <!-- Link preview card for WhatsApp / LinkedIn (Open Graph).
-       og:image will be added in the final pass, once your photo is in. -->
+  <!-- Link preview card for WhatsApp / LinkedIn (og:image added once the headshot is in) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maithshubham.github.io/">
   <meta property="og:title" content="Shubham Maithani | Marketer">
   <meta property="og:description" content="I market music, money and everything in between. Sony Music India · ex-Kotak Mahindra Bank · MICA.">
-  <meta name="theme-color" content="#F2F3F4">
+  <meta property="og:image" content="https://maithshubham.github.io/assets/photos/og.jpg">
+  <meta property="og:image:width" content="1071">
+  <meta property="og:image:height" content="562">
+  <meta property="og:image:alt" content="Shubham Maithani smiling on a beach">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F4EF">
 
-  <!-- Favicon: the mountain mark -->
   <link rel="icon" href="assets/logo/mountain.svg" type="image/svg+xml">
 
-  <!-- Fonts: Bebas Neue (headings), DM Sans (body), Alfa Slab One (slogan only) -->
+  <!-- Fonts: Unbounded (headings) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Tells the CSS that JavaScript is on, so scroll animations only run when they can finish -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- Skip link: lets keyboard users jump straight to the content -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===================== TOP BAR ===================== -->
+  <!-- Top bar: section links only (shown on laptops) -->
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Shubham Maithani, back to top">
-      <img src="assets/logo/mountain.svg" alt="" width="40" height="28">
-      <span class="brand__word">Maithani</span>
-    </a>
-    <a class="topbar__link" href="https://www.linkedin.com/in/shubham-maithani-194960233/" target="_blank" rel="noopener">
-      LinkedIn <span aria-hidden="true">↗</span>
-    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#sports">Sports</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="main">
 
-    <!-- ===================== 1. HERO =====================
-         Job: who I am + what I do + proof + how to reach me,
-         all on one phone screen. -->
+    <!-- ===================== 1. HEADER / BRIEF =====================
+         Who I am, where I've worked, the tagline, and proof, on one phone screen. -->
     <section class="hero" id="top">
-      <div class="hero__inner">
-
+      <div class="container hero__inner">
         <div class="hero__text">
-          <!-- "Now playing" pill: the music touch, and it states my current job -->
-          <p class="now-pill reveal">
-            <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-            Now playing: Sony Music India
-          </p>
+          <!-- Phones: round headshot beside the "Now playing" pill -->
+          <div class="hero__top rise">
+            <img class="avatar" src="assets/photos/headshot.jpg" alt="Shubham Maithani" width="72" height="90">
+            <p class="now-pill">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              Now playing: Sony Music India
+            </p>
+          </div>
 
-          <h1 class="hero__name reveal">Shubham Maithani</h1>
+          <h1 class="hero__name rise">Shubham Maithani</h1>
 
-          <p class="hero__headline reveal">
+          <p class="hero__tagline rise">
             I market <mark>music</mark>, <mark>money</mark> and everything in between.
           </p>
 
-          <!-- Job titles copied exactly from the CV -->
-          <p class="hero__role reveal">
-            Assistant Manager – Diaspora Markets at <strong>Sony Music India</strong>,
-            taking Indian music to the South Asian diaspora in 5&nbsp;countries.
-            Before that: Product Marketing Manager at <strong>Kotak Mahindra Bank</strong>.
+          <!-- Titles copied exactly from the CV -->
+          <p class="hero__role rise">
+            Assistant Manager – Diaspora Markets at <strong>Sony Music India</strong>.
+            Before that, Product Marketing Manager at <strong>Kotak Mahindra Bank</strong>.
           </p>
 
-          <!-- Quick proof: every number is from the CV -->
-          <ul class="proof reveal" aria-label="Recent results">
-            <li>afaqs! BankFin 360 Bronze, 2026</li>
-            <li>10M+ impressions for a London album launch</li>
-            <li>₹4.9 Cr revenue vs ₹2.1 Cr target</li>
+          <div class="worked rise">
+            <span class="worked__label">Worked at</span>
+            <ul>
+              <li>Sony Music India</li>
+              <li>Kotak Mahindra Bank</li>
+              <li>Cognizant</li>
+            </ul>
+          </div>
+
+          <!-- Career highlights: every number is from the CV -->
+          <ul class="chips rise" aria-label="Career highlights">
+            <li><b>10M+</b> impressions, London album launch</li>
+            <li><b>1,500</b> vinyls sold in 2 months</li>
+            <li><b>₹4.9 Cr</b> revenue vs ₹2.1 Cr target</li>
+            <li><b>afaqs!</b> BankFin 360 Bronze 2026</li>
           </ul>
 
-          <div class="cta reveal">
+          <div class="cta rise">
             <a class="btn btn--primary" href="#work">See my work <span aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost" href="assets/Shubham_Maithani_Nov2026.pdf" download>Download CV</a>
-            <a class="btn btn--ghost" href="mailto:maithanishubham19@gmail.com">Say hi</a>
+            <a class="btn btn--ghost" href="#contact">Say hi</a>
           </div>
         </div>
 
-        <!-- Desktop only: tilted polaroid. PLACEHOLDER until the headshot arrives. -->
-        <figure class="polaroid polaroid--hero" aria-hidden="true">
-          <div class="polaroid__photo polaroid__photo--placeholder">
-            <img src="assets/logo/mountain.svg" alt="" width="120" height="84">
-            <span>[PHOTO NEEDED: headshot]</span>
+        <!-- Laptops: headshot as a tilted polaroid (phones use the round avatar above) -->
+        <figure class="polaroid polaroid--hero">
+          <div class="polaroid__photo">
+            <img src="assets/photos/headshot.jpg" alt="Shubham Maithani smiling on a beach" width="580" height="725">
           </div>
           <figcaption>Hi, that's me.</figcaption>
         </figure>
       </div>
 
-      <!-- Mountain ridge: back layers are soft, the front layer is navy
-           so it flows into the next (dark) section. Decorative only. -->
-      <svg class="hero__ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#B3BDD4" fill-opacity=".55" d="M0 220 L0 120 L180 40 L300 110 L470 10 L640 120 L780 60 L930 130 L1110 20 L1280 110 L1440 50 L1440 220 Z"/>
-        <path fill="#7587B4" fill-opacity=".45" d="M0 220 L0 160 L140 100 L260 150 L420 80 L560 160 L720 100 L880 170 L1040 90 L1200 160 L1340 110 L1440 150 L1440 220 Z"/>
-        <path fill="#253354" d="M0 220 L0 190 L160 160 L300 195 L480 150 L650 200 L820 165 L1000 205 L1180 160 L1330 195 L1440 170 L1440 220 Z"/>
+      <!-- Mountain ridge; the front layer matches the next section's colour -->
+      <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#C9D2E8" fill-opacity=".7" d="M0 200 L0 110 L180 40 L300 100 L470 10 L640 110 L780 55 L930 120 L1110 20 L1280 100 L1440 45 L1440 200 Z"/>
+        <path fill="#93A6E6" fill-opacity=".45" d="M0 200 L0 150 L140 95 L260 140 L420 75 L560 150 L720 95 L880 160 L1040 85 L1200 150 L1340 105 L1440 140 L1440 200 Z"/>
+        <path fill="#E9EDF6" d="M0 200 L0 178 L160 150 L300 182 L480 140 L650 186 L820 152 L1000 190 L1180 148 L1330 182 L1440 158 L1440 200 Z"/>
       </svg>
     </section>
 
-    <!-- Next sections (Greatest Hits, Work, Journey, Off the Clock, Contact)
-         will be added here in step 4. #work is the target of "See my work". -->
-    <div id="work" class="coming-soon">More sections coming in the next step.</div>
+    <!-- ===================== 2. FEW BITS ABOUT ME ===================== -->
+    <section class="section section--mist" id="about">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">(01) About</p>
+          <h2>Few bits about me</h2>
+          <p class="section__sub">From Dehradun. A fauji kid. An engineer turned marketer. Here's the road so far.</p>
+        </header>
 
+        <!-- The road trip: a car drives from stop to stop and each milestone lights up.
+             All milestones are always visible; the animation only highlights them.
+             Movement is handled in js/main.js (part 5). Dates/titles exactly as on the CV. -->
+        <div class="journey reveal">
+          <div class="journey__road" aria-hidden="true"></div>
+
+          <div class="journey__car" aria-hidden="true">
+            <!-- Top-down car, drawn pointing up; CSS rotates it to face the direction of travel -->
+            <svg viewBox="0 0 26 44" width="26" height="44">
+              <rect x="0" y="8" width="4" height="9" rx="2" fill="#1E2847"/>
+              <rect x="22" y="8" width="4" height="9" rx="2" fill="#1E2847"/>
+              <rect x="0" y="28" width="4" height="9" rx="2" fill="#1E2847"/>
+              <rect x="22" y="28" width="4" height="9" rx="2" fill="#1E2847"/>
+              <rect x="3" y="2" width="20" height="40" rx="8" fill="#F5A524"/>
+              <path d="M6.5 13 H19.5 L17.5 19 H8.5 Z" fill="#1E2847" opacity=".85"/>
+              <rect x="6.5" y="19" width="13" height="11" rx="3" fill="#E0920F"/>
+              <rect x="7.5" y="31" width="11" height="4" rx="1.5" fill="#1E2847" opacity=".6"/>
+              <rect x="5" y="2.6" width="4" height="2" rx="1" fill="#FFF6DC"/>
+              <rect x="17" y="2.6" width="4" height="2" rx="1" fill="#FFF6DC"/>
+            </svg>
+          </div>
+
+          <ol class="journey__stops">
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <div class="stop__card">
+                <span class="stop__when">The start</span>
+                <b>Dehradun, Uttarakhand</b>
+                <span class="stop__where">Fauji kid. The mountains are home.</span>
+              </div>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <div class="stop__card">
+                <span class="stop__when">2020</span>
+                <b>B.Tech, Computer Science</b>
+                <span class="stop__where">DIT University, Dehradun</span>
+              </div>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <div class="stop__card">
+                <span class="stop__when">Aug ’20 – Sep ’21</span>
+                <b>Programmer Analyst</b>
+                <span class="stop__where">Cognizant, Pune</span>
+              </div>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <div class="stop__card">
+                <span class="stop__when">2025</span>
+                <b>MBA, Brand Management</b>
+                <span class="stop__where">MICA, Ahmedabad</span>
+              </div>
+            </li>
+            <li class="stop">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <div class="stop__card">
+                <span class="stop__when">May ’25 – Aug ’26</span>
+                <b>Product Marketing Manager</b>
+                <span class="stop__where">Kotak Mahindra Bank, Mumbai</span>
+              </div>
+            </li>
+            <li class="stop stop--now">
+              <span class="stop__dot" aria-hidden="true"></span>
+              <div class="stop__card">
+                <span class="stop__when">Sep ’26 – Present <span class="stop__now">Now</span></span>
+                <b>Assistant Manager – Diaspora Markets</b>
+                <span class="stop__where">Sony Music India, Mumbai</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. WORK: HIGHLIGHTS =====================
+         Instagram-style highlights. Each button opens a story viewer (js/main.js).
+         The card content lives in js/main.js, in the STORIES object. -->
+    <section class="section" id="work">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">(02) Work</p>
+          <h2>The highlights reel</h2>
+          <p class="section__sub">Tap a highlight to flip through what I did there.</p>
+        </header>
+
+        <div class="highlights reveal">
+          <button class="hl hl--sony" data-story="sony" aria-label="Open Sony Music India highlights, 4 cards">
+            <span class="hl__stack"><span class="hl__cover">
+              <span class="hl__count">4 cards</span>
+              <span><span class="hl__big">10M+</span><span class="hl__small">impressions, London album launch</span></span>
+            </span></span>
+            <span class="hl__name">Sony Music India<span class="hl__role">Sep ’26 – Present</span></span>
+          </button>
+
+          <button class="hl hl--kotak" data-story="kotak" aria-label="Open Kotak Mahindra Bank highlights, 4 cards">
+            <span class="hl__stack"><span class="hl__cover">
+              <span class="hl__count">4 cards</span>
+              <span><span class="hl__big">₹4.9 Cr</span><span class="hl__small">vs ₹2.1 Cr target</span></span>
+            </span></span>
+            <span class="hl__name">Kotak Mahindra Bank<span class="hl__role">May ’25 – Aug ’26</span></span>
+          </button>
+
+          <button class="hl hl--intern" data-story="intern" aria-label="Open internships and projects highlights, 3 cards">
+            <span class="hl__stack"><span class="hl__cover">
+              <span class="hl__count">3 cards</span>
+              <span><span class="hl__big">#1</span><span class="hl__small">of 18,000+ participants</span></span>
+            </span></span>
+            <span class="hl__name">Internships &amp; Projects<span class="hl__role">2024</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. SPORTS ===================== -->
+    <section class="section section--peach" id="sports">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">(03) Off the clock</p>
+          <h2>Mostly, sports</h2>
+          <p class="section__sub">Football, cricket, honestly any sport. Here's where it's shown up.</p>
+        </header>
+
+        <div class="sports">
+          <article class="sport-card reveal">
+            <span class="sport-card__tag">Co-founder</span>
+            <h3>Castle X</h3>
+            <p>A sport-based event management company.</p>
+          </article>
+          <article class="sport-card reveal">
+            <span class="sport-card__tag">Football team</span>
+            <h3>DIT University &amp; MICA</h3>
+            <p>Played for DIT University (2018–2020) and MICA (2023–25).</p>
+          </article>
+          <article class="sport-card reveal">
+            <span class="sport-card__tag">Sports Committee, MICA · 2023</span>
+            <h3>SAMAR</h3>
+            <p>Crafted and executed the social media strategy: <b>10+ sponsors</b>, <b>8 colleges</b>, <b>900+ footfall</b>.</p>
+          </article>
+        </div>
+
+        <!-- Polaroid collage. loading="lazy" = photos only download when scrolled near (faster on mobile data) -->
+        <div class="collage reveal">
+          <figure class="polaroid">
+            <div class="polaroid__photo"><img src="assets/photos/football.jpg" alt="Shubham playing football in a red jersey under floodlights" width="350" height="437" loading="lazy"></div>
+            <figcaption>Match day</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="polaroid__photo"><img src="assets/photos/mountains.jpg" alt="Shubham on a mountain trail with snow-capped peaks behind" width="640" height="800" loading="lazy"></div>
+            <figcaption>Trek mode</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--wide">
+            <div class="polaroid__photo"><img src="assets/photos/castlex.jpg" alt="Teams lined up on the pitch at a Castle X football event" width="900" height="600" loading="lazy"></div>
+            <figcaption>Castle X</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. CONTACT ===================== -->
+    <section class="section section--royal" id="contact">
+      <div class="container contact">
+        <p class="eyebrow eyebrow--light reveal">(04) Contact</p>
+        <h2 class="contact__title reveal">Let's talk.</h2>
+        <p class="contact__sub reveal">Hiring for brand, category or consulting roles? Or just want to argue about football? Either works.</p>
+
+        <ul class="contact__list reveal">
+          <li><span>Email</span><a href="mailto:maithanishubham19@gmail.com">maithanishubham19@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+919599330152">+91 95993 30152</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/shubham-maithani-194960233/" target="_blank" rel="noopener">shubham-maithani <span aria-hidden="true">↗</span></a></li>
+        </ul>
+
+        <a class="btn btn--primary btn--lg reveal" href="assets/Shubham_Maithani_Nov2026.pdf" download>Download my CV <span aria-hidden="true">↓</span></a>
+
+        <p class="slogan reveal">Look alive, live free.</p>
+      </div>
+
+      <footer class="footer container">
+        <img src="assets/logo/mountain-light.svg" alt="" width="34" height="23">
+        <span>Be Alive.</span>
+        <span class="footer__copy">© 2026 Shubham Maithani</span>
+      </footer>
+    </section>
   </main>
 
   <!-- ===================== NOW PLAYING BAR =====================
-       Appears once the hero scrolls away, so "Say hi" is always one tap away. -->
+       Appears once the header scrolls away, so contact is always one tap away. -->
   <aside class="np-bar" aria-label="Quick contact" hidden>
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    <p class="np-bar__text">
-      <span class="np-bar__label">Now playing</span>
-      Sony Music India
-    </p>
-    <a class="btn btn--primary btn--sm" href="mailto:maithanishubham19@gmail.com">Say hi</a>
+    <p class="np-bar__text"><span class="np-bar__label">Now playing</span>Sony Music India</p>
+    <a class="btn btn--primary btn--sm" href="#contact">Say hi</a>
   </aside>
+
+  <!-- ===================== STORY VIEWER (opens from the highlights) ===================== -->
+  <div class="story" role="dialog" aria-modal="true" aria-labelledby="story-who" hidden>
+    <div class="story__frame">
+      <div class="story__bars"></div>
+      <div class="story__top">
+        <span class="story__who" id="story-who"></span>
+        <button class="story__close" aria-label="Close">✕</button>
+      </div>
+      <div class="story__body" aria-live="polite"></div>
+      <p class="story__hint">Tap right for next · left to go back</p>
+      <button class="story__tap story__tap--prev" aria-label="Previous card"></button>
+      <button class="story__tap story__tap--next" aria-label="Next card"></button>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
